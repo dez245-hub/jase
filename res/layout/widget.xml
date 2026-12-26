@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:orientation="horizontal" android:gravity="center" android:padding="4dp">
+    <TextView android:id="@+id/w_note" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp"
+        android:gravity="center" android:background="@drawable/fond_note" android:text="Note" android:textStyle="bold" android:maxLines="1"
+        android:textColor="#FFFFFF" android:textSize="14sp" android:layout_margin="3dp" android:contentDescription="Dicter : Note"/>
+    <TextView android:id="@+id/w_liste" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp"
+        android:gravity="center" android:background="@drawable/fond_texto" android:text="Liste" android:textStyle="bold" android:maxLines="1"
+        android:textColor="#111826" android:textSize="14sp" android:layout_margin="3dp" android:contentDescription="Dicter : Liste"/>
+    <TextView android:id="@+id/w_texto" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp"
+        android:gravity="center" android:background="@drawable/fond_texto" android:text="Texto" android:textStyle="bold" android:maxLines="1"
+        android:textColor="#111826" android:textSize="14sp" android:layout_margin="3dp" android:contentDescription="Dicter : Texto"/>
+    <TextView android:id="@+id/w_courriel" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp"
+        android:gravity="center" android:background="@drawable/fond_texto" android:text="Courriel" android:textStyle="bold" android:maxLines="1"
+        android:textColor="#111826" android:textSize="14sp" android:layout_margin="3dp" android:contentDescription="Dicter : Courriel"/>
+</LinearLayout>
