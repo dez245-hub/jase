@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Jase : dictée québécoise. Remarque : aucune permission INTERNET. L'app elle-même ne peut rien envoyer sur le web. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="ca.atelierdez.jase" android:versionCode="4" android:versionName="0.3.1">
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.SEND_SMS"/>
+    <uses-feature android:name="android.hardware.microphone" android:required="false"/>
+    <uses-feature android:name="android.hardware.telephony" android:required="false"/>
+    <queries>
+        <intent><action android:name="android.speech.RecognitionService"/></intent>
+        <intent><action android:name="android.intent.action.SENDTO"/><data android:scheme="smsto"/></intent>
+        <intent><action android:name="android.intent.action.SENDTO"/><data android:scheme="mailto"/></intent>
+        <package android:name="com.google.android.keep"/>
+    </queries>
+    <application android:label="Jase" android:icon="@mipmap/icone" android:theme="@style/Jase"
+        android:allowBackup="false" android:supportsRtl="false">
+        <activity android:name=".Principale" android:exported="true" android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|fontScale|locale|layoutDirection">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <receiver android:name=".Texto" android:exported="false"/>
+        <receiver android:name=".Widget" android:exported="false" android:label="Jase : dicter">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget"/>
+        </receiver>
+    </application>
+</manifest>

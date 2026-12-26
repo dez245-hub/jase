@@ -1,0 +1,122 @@
+<!doctype html><html lang="fr-CA"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Jase</title>
+<style>
+@font-face{font-family:Bric;src:url(bricolage.woff2);font-weight:200 800}
+:root{--nuit:#111826;--n2:#1b2537;--n3:#2a364c;--creme:#f1e7d0;--pale:#a9b0bd;--rouge:#c9302c;--vert:#4fae86;--or:#e9b44c;--bleu:#5b8fd6}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--nuit);color:var(--creme);font:400 17px/1.45 Bric,sans-serif;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit;background:none;border:0;outline:0}
+button{touch-action:manipulation}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.ecran{position:fixed;inset:0;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:8px;padding:10px 8px 6px 20px;flex:none}
+header h1{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.1;flex:1}
+.rond{width:48px;height:48px;border-radius:24px;display:grid;place-items:center;flex:none}
+.rond:active{background:var(--n3)}
+/* accueil */
+#cherche{margin:4px 16px 8px;padding:10px 16px;background:var(--n2);border-radius:12px;flex:none}
+::placeholder{color:var(--pale);opacity:1}
+#items{flex:1;overflow:auto;padding:0 16px 12px}
+.item{display:block;width:100%;text-align:left;padding:13px 4px;border-bottom:1px solid var(--n3)}
+.item:active{background:var(--n2)}
+.item b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item span{color:var(--pale);font-size:14px}
+.item i{font-style:normal;font-weight:600}
+.note i{color:var(--creme)}.liste i{color:var(--vert)}.texto i{color:var(--or)}.courriel i{color:var(--bleu)}
+.rate{color:#ff8d85!important}
+.vide{padding:12vh 12px 0;color:var(--pale);text-wrap:balance}.vide strong{display:block;color:var(--creme);font-size:27px;line-height:1.15;font-weight:700;margin-bottom:10px;letter-spacing:-.02em}
+/* formats */
+.formats{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--n2);border-radius:14px;padding:4px;flex:none}
+.formats button{min-height:42px;border-radius:10px;color:var(--pale);font-weight:600;font-size:15px}
+.formats [aria-pressed=true]{background:var(--creme);color:var(--nuit)}
+.haut{display:flex;align-items:center;padding:8px 12px 8px 4px;gap:4px}.haut .formats{flex:1}
+/* bas */
+footer{flex:none;background:var(--nuit);padding:0 16px 14px}
+#fleche{display:block;width:100vw;height:40px;margin:0 -16px 12px}
+#acc .formats{margin-bottom:14px}
+.micro{width:80px;height:80px;border-radius:40px;background:var(--rouge);color:#fff;display:grid;place-items:center;margin:auto}
+.micro svg{width:36px;height:36px}.micro:active{transform:scale(.95)}
+.micro.on{background:var(--creme);color:var(--rouge)}
+.barre{display:grid;grid-template-columns:1fr 80px 1fr;align-items:center;gap:12px}
+.barre .act{min-height:52px;border-radius:14px;background:var(--n2);font-weight:600;padding:0 8px;display:flex;align-items:center;justify-content:center;gap:8px}
+.act:active{background:var(--n3)}.act:disabled{opacity:.4}
+#principal{background:var(--creme);color:var(--nuit)}#principal:active{background:#fff}
+/* éditeur */
+.champs{padding:0 16px;flex:none}
+.champ{display:flex;align-items:center;border-bottom:1px solid var(--n3);min-height:48px;gap:10px}
+.champ label{color:var(--pale);width:46px;flex:none}.champ input{flex:1;min-width:0;padding:10px 0}
+.recents{display:flex;gap:8px;overflow:auto;padding:10px 0 4px}
+.recents button{background:var(--n2);border-radius:20px;padding:8px 14px;white-space:nowrap;font-size:15px;min-height:40px}
+#texte{flex:1;min-height:60px;width:100%;resize:none;padding:16px 20px;font-size:21px;line-height:1.45;caret-color:var(--rouge)}
+#etat{padding:0 20px 6px;color:var(--pale);font-size:15px;min-height:28px;flex:none}
+#etat{flex:1}.ligne{display:flex;align-items:center;flex:none;padding-right:8px}
+#cran{display:flex;align-items:center;gap:4px;border-radius:38px;padding-left:14px;margin-bottom:4px}#cran:active{background:var(--n2)}
+#cran b{font-weight:600;font-size:15px;color:var(--or);min-width:62px;text-align:right}
+#aiguille{transform-origin:36px 36px;transition:transform .16s cubic-bezier(.3,1.6,.6,1)}
+@media (prefers-reduced-motion:reduce){#aiguille{transition:none}}
+#etat.vif{color:var(--or)}
+.outils{display:flex;gap:4px;padding:0 12px 8px;flex:none}
+.outils button{flex:1;min-height:46px;border-radius:12px;color:var(--pale);font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.outils button:active{background:var(--n2)}.outils svg.i{width:19px;height:19px}.outils button:disabled{opacity:.35}
+/* réglages */
+#reg{background:var(--nuit)}#reg main{overflow:auto;padding:4px 20px 40px}
+#reg h2{font-size:20px;margin:26px 0 4px;font-weight:700}
+.r{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--n3);min-height:56px}
+.r>span{flex:1}.r small{display:block;color:var(--pale);font-size:14px;line-height:1.35}
+.r input[type=checkbox]{appearance:none;width:50px;height:30px;border-radius:15px;background:var(--n3);position:relative;flex:none;transition:background .15s}
+.r input[type=checkbox]:after{content:"";position:absolute;width:24px;height:24px;border-radius:12px;background:var(--creme);left:3px;top:3px;transition:left .15s}
+.r input:checked{background:var(--rouge)!important}.r input:checked:after{left:23px!important}
+select{background:var(--n2);border-radius:10px;padding:10px 12px;max-width:55vw}option{background:var(--n2)}
+#reg textarea{width:100%;background:var(--n2);border-radius:12px;padding:12px 14px;margin-top:8px;min-height:96px;resize:vertical}
+#reg p{color:var(--pale);font-size:15px}
+.gros{display:block;width:100%;text-align:left;padding:14px 0;border-bottom:1px solid var(--n3);font-weight:600}
+/* messages */
+#toast{position:fixed;left:16px;right:16px;bottom:184px;background:var(--creme);color:var(--nuit);border-radius:14px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:8px;min-height:54px;z-index:9;font-weight:500}
+#toast span{flex:1}#toast button{color:var(--rouge);font-weight:700;padding:10px 14px}
+#dlg{position:fixed;inset:0;background:#080c14d9;z-index:10;display:flex;align-items:flex-end;padding:16px}
+#dlg div{background:var(--n2);border-radius:20px;padding:22px;width:100%}#dlg h2{font-size:22px;margin-bottom:8px}#dlg p{margin-bottom:10px;color:#d9d4c6}
+#dlg button{display:block;width:100%;min-height:52px;border-radius:14px;font-weight:600;margin-top:8px;background:var(--n3)}#dlg button.p{background:var(--rouge);color:#fff}
+@media (max-height:520px){#fleche{height:18px;margin-bottom:6px}#acc .formats{margin-bottom:6px}.outils{display:none}#cran svg{width:48px;height:48px}.micro{width:56px;height:56px}#toast{bottom:90px}footer{padding-bottom:6px}#texte{padding:8px 20px}}
+</style></head><body>
+<svg hidden><defs>
+<g id="i-micro"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></g>
+<g id="i-stop"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></g>
+<g id="i-roue"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></g>
+<g id="i-retour"><path d="M15 5l-7 7 7 7"/></g>
+<g id="i-undo"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6"/></g>
+<g id="i-copie"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></g>
+<g id="i-part"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></g>
+<g id="i-poub"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></g>
+<g id="i-gens"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></g>
+</defs></svg>
+
+<div class="ecran" id="acc">
+ <header><h1>Jase</h1><button class="rond" id="b-reg" aria-label="Réglages"><svg class="i" viewBox="0 0 24 24"><use href="#i-roue"/></svg></button></header>
+ <input id="cherche" type="search" placeholder="Chercher" aria-label="Chercher" hidden>
+ <div id="items"></div>
+ <footer><div class="formats" id="f-acc" role="group" aria-label="Format"></div>
+ <button class="micro" id="m-acc" aria-label="Dicter"><svg class="i" viewBox="0 0 24 24"><use href="#i-micro"/></svg></button></footer>
+</div>
+
+<div class="ecran" id="edi" hidden>
+ <div class="haut"><button class="rond" id="b-ret" aria-label="Retour"><svg class="i" viewBox="0 0 24 24"><use href="#i-retour"/></svg></button><div class="formats" id="f-edi" role="group" aria-label="Format"></div></div>
+ <div class="champs" id="champs"></div>
+ <textarea id="texte" aria-label="Texte" autocapitalize="sentences"></textarea>
+ <div class="ligne"><div id="etat" role="status"></div><button id="cran"><b></b><svg viewBox="0 0 72 72" width="76" height="76" aria-hidden="true"><g id="crans"><circle cx="9.2" cy="51.5" r="2.8"/><circle cx="9.2" cy="20.5" r="2.8"/><circle cx="36.0" cy="5.0" r="2.8"/><circle cx="62.8" cy="20.5" r="2.8"/><circle cx="62.8" cy="51.5" r="2.8"/></g><g id="aiguille"><path d="M30.6 13.3Q36.0 13.0 40.9 14.4Q45.7 15.8 50.3 18.4Q54.9 20.9 56.3 26.0Q57.6 31.1 58.4 36.2Q59.2 41.3 56.7 45.9Q54.1 50.5 49.9 53.2Q45.6 55.9 40.8 57.8Q36.0 59.7 31.2 57.8Q26.4 55.8 22.1 53.2Q17.7 50.6 16.1 45.8Q14.4 40.9 14.4 36.0Q14.3 31.1 16.0 26.2Q17.7 21.4 21.5 17.5Q25.2 13.7 30.6 13.3Z" fill="#a8211f"/><circle cx="36" cy="36" r="19.5" fill="#c9302c"/><circle cx="36" cy="36" r="19.5" fill="none" stroke="#7d1615" stroke-width="1.4"/><g transform="translate(36 36.8)" fill="#7d1615"><path d="M0-15.5C4.6-10 5.2-5.4 2.5 1.2H-2.5C-5.2-5.4-4.6-10 0-15.5Z"/><path d="M3.4 1.2C3.6-4 7.6-8.4 11.4-6.2C14.4-4.4 13.2 .6 9 1C10.6-1 9.8-3.2 8.2-2.7C6.7-2.2 6.2-.4 6.3 1.2Z"/><path d="M3.4 1.2C3.6-4 7.6-8.4 11.4-6.2C14.4-4.4 13.2 .6 9 1C10.6-1 9.8-3.2 8.2-2.7C6.7-2.2 6.2-.4 6.3 1.2Z" transform="scale(-1 1)"/><rect x="-7.6" y="2" width="15.2" height="2.6" rx="1.3"/><path d="M-1.9 5.4H1.9L1.5 10L0 13.4L-1.5 10Z"/><path d="M2.9 5.4H6C6 8 7.6 8.8 9.4 8C8.8 11 5.2 11.6 3.4 8.6Z"/><path d="M2.9 5.4H6C6 8 7.6 8.8 9.4 8C8.8 11 5.2 11.6 3.4 8.6Z" transform="scale(-1 1)"/></g><g transform="translate(36 36)" fill="#f1e7d0"><path d="M0-15.5C4.6-10 5.2-5.4 2.5 1.2H-2.5C-5.2-5.4-4.6-10 0-15.5Z"/><path d="M3.4 1.2C3.6-4 7.6-8.4 11.4-6.2C14.4-4.4 13.2 .6 9 1C10.6-1 9.8-3.2 8.2-2.7C6.7-2.2 6.2-.4 6.3 1.2Z"/><path d="M3.4 1.2C3.6-4 7.6-8.4 11.4-6.2C14.4-4.4 13.2 .6 9 1C10.6-1 9.8-3.2 8.2-2.7C6.7-2.2 6.2-.4 6.3 1.2Z" transform="scale(-1 1)"/><rect x="-7.6" y="2" width="15.2" height="2.6" rx="1.3"/><path d="M-1.9 5.4H1.9L1.5 10L0 13.4L-1.5 10Z"/><path d="M2.9 5.4H6C6 8 7.6 8.8 9.4 8C8.8 11 5.2 11.6 3.4 8.6Z"/><path d="M2.9 5.4H6C6 8 7.6 8.8 9.4 8C8.8 11 5.2 11.6 3.4 8.6Z" transform="scale(-1 1)"/></g></g></svg></button></div>
+ <div class="outils">
+  <button id="o-undo"><svg class="i" viewBox="0 0 24 24"><use href="#i-undo"/></svg>Annuler</button>
+  <button id="o-copie"><svg class="i" viewBox="0 0 24 24"><use href="#i-copie"/></svg>Copier</button>
+  <button id="o-part"><svg class="i" viewBox="0 0 24 24"><use href="#i-part"/></svg>Partager</button>
+  <button id="o-poub"><svg class="i" viewBox="0 0 24 24"><use href="#i-poub"/></svg>Jeter</button>
+ </div>
+ <footer><canvas id="fleche" aria-hidden="true"></canvas>
+ <div class="barre"><button class="act" id="b-neuf">Nouveau</button><button class="micro" id="m-edi" aria-label="Dicter"><svg class="i" viewBox="0 0 24 24"><use href="#i-micro"/></svg></button><button class="act" id="principal"></button></div></footer>
+</div>
+
+<div class="ecran" id="reg" hidden><header style="padding-left:4px"><button class="rond" id="b-ret2" aria-label="Retour"><svg class="i" viewBox="0 0 24 24"><use href="#i-retour"/></svg></button><h1 style="font-size:26px">Réglages</h1></header><main id="reg-c"></main></div>
+<div id="toast" role="status" hidden><span></span><button hidden></button></div>
+<div id="dlg" role="dialog" aria-modal="true" hidden></div>
+<script src="texte.js"></script><script src="app.js"></script></body></html>
