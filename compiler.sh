@@ -5,7 +5,12 @@ set -euo pipefail; cd "$(dirname "$0")"
 SDK=/usr/lib/android-sdk/platforms/android-23/android.jar; B=build/apk
 VERSION=$(sed -n 's/.*versionName="\([^"]*\)".*/\1/p' AndroidManifest.xml); APK=jase-$VERSION.apk
 # Ta clé de signature : garde-la, publie-la jamais. Sans elle, une mise à jour s'installe pas par-dessus.
-CLE=${CLE:-cle/jase.jks}; export CLE_MDP=${CLE_MDP:-jasejase}
+CLE=${CLE:-cle/jase.jks}
+# Le mot de passe n'est jamais écrit ici : donne-le avec CLE_MDP=... ou tape-le quand c'est demandé.
+if [ -z "${CLE_MDP:-}" ]; then
+  if [ -t 0 ]; then read -rsp "Mot de passe de la clé : " CLE_MDP; echo
+  else CLE_MDP=$(head -c 18 /dev/urandom | base64); fi   # sans clavier (GitHub) : clé jetable
+fi; export CLE_MDP
 if [ ! -f "$CLE" ]; then mkdir -p "$(dirname "$CLE")"
   keytool -genkeypair -keystore "$CLE" -alias jase -keyalg RSA -keysize 3072 -validity 18250 \
     -storepass "$CLE_MDP" -keypass "$CLE_MDP" -dname "CN=Atelier DIY Dez"; fi
